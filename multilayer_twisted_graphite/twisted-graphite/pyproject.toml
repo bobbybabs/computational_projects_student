@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twisted-graphite"
+version = "0.1.0"
+description = "Plane-wave and Landau-level band structures of chiral twisted graphite (3D twistronics)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Corto Babs Aubry" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "scipy", "matplotlib", "ase"]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

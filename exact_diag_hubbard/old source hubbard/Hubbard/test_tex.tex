@@ -1,0 +1,28 @@
+% This file was automatically created from the m-file 
+% "m2tex.m" written by USL. 
+% The fontencoding in this file is UTF-8. 
+%  
+% You will need to include the following two packages in 
+% your LaTeX-Main-File. 
+%  
+% \usepackage{color} 
+% \usepackage{fancyvrb} 
+%  
+% It is advised to use the following option for Inputenc 
+% \usepackage[utf8]{inputenc} 
+%  
+  
+% definition of matlab colors: 
+\definecolor{mblue}{rgb}{0,0,1} 
+\definecolor{mgreen}{rgb}{0.13333,0.5451,0.13333} 
+\definecolor{mred}{rgb}{0.62745,0.12549,0.94118} 
+\definecolor{mgrey}{rgb}{0.5,0.5,0.5} 
+\definecolor{mdarkgrey}{rgb}{0.25,0.25,0.25} 
+  
+\DefineShortVerb[fontfamily=courier,fontseries=m]{\$} 
+\DefineShortVerb[fontfamily=courier,fontseries=b]{\#} 
+  
+\noindent                  \hspace*{-1.6em}{\scriptsize 1}$      gridCombi = sortrows(combinator(Nx * Ny, numElec, $\color{mred}$'p'$\color{black}$)); $\\ \hspace*{-1.6em}{\scriptsize 2}$      $\color{mgreen}$%Get a set of coords in K space$\color{black}$$\\ \hspace*{-1.6em}{\scriptsize 3}$      [xx, $\color{mred}$yy] = meshgrid(0:(Nx-1),0:(Ny-1));$\color{black}$$\\ \hspace*{-1.6em}{\scriptsize 4}$      meshCoords = [xx(:), yy(:)];$\\ \hspace*{-1.6em}{\scriptsize 5}$      $\color{mgreen}$% kx, kx for each electron in order kx1,ky1,kx2,ky2,etc$\color{black}$$\\ \hspace*{-1.6em}{\scriptsize 6}$      $\color{mblue}$if$\color{black}$ numElec == 2         $\\ \hspace*{-1.6em}{\scriptsize 7}$          states = [meshCoords(gridCombi(:,1),:) meshCoords(gridCombi(:,2),:)]; $\color{mgreen}$% ****hardcoded for two electrons$\color{black}$$\\ \hspace*{-1.6em}{\scriptsize 8}$      $\color{mblue}$elseif$\color{black}$ numElec == 4$\\ \hspace*{-1.6em}{\scriptsize 9}$          states = [meshCoords(gridCombi(:,1),:) meshCoords(gridCombi(:,2),:)$\color{mblue}$ ...$\color{black}$$\\ \hspace*{-2em}{\scriptsize 10}$              meshCoords(gridCombi(:,3),:)  meshCoords(gridCombi(:,4),:)];$\color{mgreen}$% ****hardcoded for four electrons$\color{black}$$\\ \hspace*{-2em}{\scriptsize 11}$      $\color{mblue}$else$\color{black}$$\\ \hspace*{-2em}{\scriptsize 12}$          error($\color{mred}$'Not configured for %d electrons\n'$\color{black}$,numElec);$\\ \hspace*{-2em}{\scriptsize 13}$      $\color{mblue}$end$\color{black}$$\\ \hspace*{-2em}{\scriptsize 14}$      $\color{mgreen}$% Find the total momentum in Kx and Ky for a given filling$\color{black}$$\\ \hspace*{-2em}{\scriptsize 15}$      kxInd = 1:2:(numElec *2);$\\ \hspace*{-2em}{\scriptsize 16}$      kyInd = 2:2:(numElec *2);$\\ \hspace*{-2em}{\scriptsize 17}$      totalMomentum = [mod(sum(states(:, kxInd),2),Nx) mod(sum(states(:, kyInd),2),Ny)];$\\ 
+  
+\UndefineShortVerb{\$} 
+\UndefineShortVerb{\#}
